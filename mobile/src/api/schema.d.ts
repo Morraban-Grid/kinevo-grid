@@ -307,7 +307,7 @@ export interface components {
         ErrorBody: {
             error: {
                 /** @enum {string} */
-                code: "validation_error" | "email_taken" | "invalid_credentials" | "unauthorized" | "not_found" | "internal_error";
+                code: "validation_error" | "email_taken" | "invalid_credentials" | "unauthorized" | "not_found" | "rate_limited" | "internal_error";
                 message: string;
             };
         };
@@ -429,6 +429,16 @@ export interface operations {
             };
             401: components["responses"]["Error"];
             422: components["responses"]["Error"];
+            /** @description Too many failed attempts for this email (5 within 15 minutes). Retry after the number of seconds in `Retry-After`. */
+            429: {
+                headers: {
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
         };
     };
     refresh: {

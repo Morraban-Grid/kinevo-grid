@@ -13,6 +13,8 @@ pub enum AppError {
     InvalidCredentials,
     Unauthorized,
     NotFound,
+    /// Too many failed logins; carries the seconds until a retry is allowed.
+    RateLimited(u64),
     Internal(String),
 }
 
@@ -44,6 +46,11 @@ impl AppError {
                 "not_found",
                 "Resource not found".into(),
             ),
+            Self::RateLimited(_) => (
+                StatusCode::TOO_MANY_REQUESTS,
+                "rate_limited",
+                "Too many failed login attempts. Try again later.".into(),
+            ),
             // Internal details are logged, never sent to the client.
             Self::Internal(_) => (
                 StatusCode::INTERNAL_SERVER_ERROR,
@@ -60,11 +67,16 @@ impl IntoResponse for AppError {
             tracing::error!(%detail, "internal error");
         }
         let (status, code, message) = self.parts();
-        (
-            status,
-            Json(json!({ "error": { "code": code, "message": message } })),
-        )
-            .into_response()
+        let body = Json(json!({ "error": { "code": code, "message": message } }));
+        match self {
+            Self::RateLimited(retry_after) => (
+                status,
+                [(axum::http::header::RETRY_AFTER, retry_after.to_string())],
+                body,
+            )
+                .into_response(),
+            _ => (status, body).into_response(),
+        }
     }
 }
 

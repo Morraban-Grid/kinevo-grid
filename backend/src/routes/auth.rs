@@ -124,6 +124,8 @@ pub async fn login(
 ) -> Result<Json<AuthResponse>, AppError> {
     let email = normalize_email(&body.email)?;
     validate_password(&body.password)?;
+    let limiter = &state.auth.login_limiter;
+    limiter.check(&email).map_err(AppError::RateLimited)?;
 
     let row = sqlx::query_as::<_, (Uuid, String, DateTime<Utc>, String)>(
         "SELECT id, email, created_at, password_hash FROM users WHERE email = $1",
@@ -135,11 +137,14 @@ pub async fn login(
     let Some((id, email, created_at, hash)) = row else {
         // Spend the same time as a real verification to avoid revealing which emails exist.
         verify_password(body.password, dummy_hash().to_string()).await?;
+        limiter.record_failure(&email);
         return Err(AppError::InvalidCredentials);
     };
     if !verify_password(body.password, hash).await? {
+        limiter.record_failure(&email);
         return Err(AppError::InvalidCredentials);
     }
+    limiter.reset(&email);
 
     let user = User {
         id,

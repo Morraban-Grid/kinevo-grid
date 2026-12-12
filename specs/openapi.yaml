@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Kinevo API
-  version: 0.3.0
+  version: 0.4.0
   description: Contract-first API for the Kinevo fitness app. Written before the implementation.
 servers:
   - url: http://localhost:8080
@@ -65,6 +65,16 @@ paths:
               schema: { $ref: "#/components/schemas/AuthResponse" }
         "401": { $ref: "#/components/responses/Error" }
         "422": { $ref: "#/components/responses/Error" }
+        "429":
+          description: >-
+            Too many failed attempts for this email (5 within 15 minutes).
+            Retry after the number of seconds in `Retry-After`.
+          headers:
+            Retry-After:
+              schema: { type: integer }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ErrorBody" }
   /auth/refresh:
     post:
       operationId: refresh
@@ -337,5 +347,5 @@ components:
           properties:
             code:
               type: string
-              enum: [validation_error, email_taken, invalid_credentials, unauthorized, not_found, internal_error]
+              enum: [validation_error, email_taken, invalid_credentials, unauthorized, not_found, rate_limited, internal_error]
             message: { type: string }
