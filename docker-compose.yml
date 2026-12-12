@@ -5,6 +5,9 @@ services:
       POSTGRES_USER: ${POSTGRES_USER:-kinevo}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
       POSTGRES_DB: ${POSTGRES_DB:-kinevo}
+    ports:
+      # Bound to localhost only; used by `cargo test` (sqlx::test) on the host.
+      - "127.0.0.1:${DB_PORT:-5433}:5432"
     volumes:
       - db-data:/var/lib/postgresql/data
     healthcheck:
@@ -17,6 +20,7 @@ services:
     build: ./backend
     environment:
       DATABASE_URL: postgres://${POSTGRES_USER:-kinevo}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-kinevo}
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in .env (at least 32 characters)}
       PORT: "8080"
       RUST_LOG: ${RUST_LOG:-info}
     ports:

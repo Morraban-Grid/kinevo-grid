@@ -1,4 +1,4 @@
-use kinevo_api::{AppState, build_router, config::Config};
+use kinevo_api::{AppState, auth::AuthSettings, build_router, config::Config};
 use sqlx::postgres::PgPoolOptions;
 use tokio::{net::TcpListener, signal};
 use tracing_subscriber::EnvFilter;
@@ -10,14 +10,18 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         .init();
 
     let config = Config::from_env()?;
-    // Lazy connection: the API starts even if PostgreSQL is not ready yet;
-    // /health/ready reports the real database state.
-    let db = PgPoolOptions::new().connect_lazy(&config.database_url)?;
+    let db = PgPoolOptions::new().connect(&config.database_url).await?;
+    sqlx::migrate!().run(&db).await?;
+    tracing::info!("database migrations applied");
 
+    let state = AppState {
+        db,
+        auth: AuthSettings::new(config.jwt_secret),
+    };
     let listener = TcpListener::bind(("0.0.0.0", config.port)).await?;
     tracing::info!("listening on {}", listener.local_addr()?);
 
-    axum::serve(listener, build_router(AppState { db }))
+    axum::serve(listener, build_router(state))
         .with_graceful_shutdown(shutdown_signal())
         .await?;
     Ok(())

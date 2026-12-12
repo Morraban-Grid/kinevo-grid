@@ -10,6 +10,22 @@ jobs:
     defaults:
       run:
         working-directory: backend
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: kinevo
+          POSTGRES_PASSWORD: ci-password
+          POSTGRES_DB: kinevo
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U kinevo"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgres://kinevo:ci-password@localhost:5432/kinevo
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable

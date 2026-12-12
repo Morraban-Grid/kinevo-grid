@@ -3,7 +3,7 @@ use axum::{
     http::{Request, StatusCode},
 };
 use http_body_util::BodyExt;
-use kinevo_api::{AppState, build_router};
+use kinevo_api::{AppState, auth::AuthSettings, build_router};
 use sqlx::postgres::PgPoolOptions;
 use tower::ServiceExt;
 
@@ -13,7 +13,10 @@ fn app() -> axum::Router {
         .acquire_timeout(std::time::Duration::from_millis(300))
         .connect_lazy("postgres://u:p@127.0.0.1:1/none")
         .unwrap();
-    build_router(AppState { db })
+    build_router(AppState {
+        db,
+        auth: AuthSettings::new("test-secret-test-secret-test-secret".into()),
+    })
 }
 
 #[tokio::test]

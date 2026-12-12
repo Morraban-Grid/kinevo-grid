@@ -1,0 +1,23 @@
+pub mod extractor;
+pub mod password;
+pub mod tokens;
+
+use chrono::Duration;
+
+/// Token configuration shared through the application state.
+#[derive(Clone)]
+pub struct AuthSettings {
+    pub jwt_secret: String,
+    pub access_ttl: Duration,
+    pub refresh_ttl: Duration,
+}
+
+impl AuthSettings {
+    pub fn new(jwt_secret: String) -> Self {
+        Self {
+            jwt_secret,
+            access_ttl: Duration::minutes(15),
+            refresh_ttl: Duration::days(30),
+        }
+    }
+}
