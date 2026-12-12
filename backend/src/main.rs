@@ -1,4 +1,4 @@
-use kinevo_api::{AppState, auth::AuthSettings, build_router, config::Config};
+use kinevo_api::{AppState, auth::AuthSettings, build_router, config::Config, cors::cors_layer};
 use sqlx::postgres::PgPoolOptions;
 use tokio::{net::TcpListener, signal};
 use tracing_subscriber::EnvFilter;
@@ -21,7 +21,8 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let listener = TcpListener::bind(("0.0.0.0", config.port)).await?;
     tracing::info!("listening on {}", listener.local_addr()?);
 
-    axum::serve(listener, build_router(state))
+    let app = build_router(state).layer(cors_layer(config.cors_origins));
+    axum::serve(listener, app)
         .with_graceful_shutdown(shutdown_signal())
         .await?;
     Ok(())

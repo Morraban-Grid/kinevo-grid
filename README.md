@@ -10,7 +10,7 @@ A fitness app with a Rust backend and a React Native (Expo) mobile client for iO
 |---|---|
 | API | Rust, Axum, SQLx |
 | Database | PostgreSQL 17 |
-| Mobile | React Native + Expo (planned) |
+| Mobile | React Native + Expo (expo-router, TanStack Query, openapi-fetch) |
 | Runtime | Docker Compose |
 | CI | GitHub Actions |
 
@@ -32,6 +32,10 @@ curl -X POST localhost:8080/auth/register \
   -d '{"email":"demo@example.com","password":"correct-horse"}'
 ```
 
+Open the app in your browser at **http://localhost:8081** (the `mobile` service runs the Expo dev server).
+To use a real phone, install Expo Go and set `EXPO_PUBLIC_API_URL` to your computer's LAN address
+(for example `http://192.168.1.20:8080`) and add the dev server origin to `CORS_ALLOWED_ORIGINS` if needed.
+
 The full contract is in [`specs/openapi.yaml`](specs/openapi.yaml).
 
 ## API overview
@@ -50,7 +54,7 @@ The full contract is in [`specs/openapi.yaml`](specs/openapi.yaml).
 
 ```
 backend/   Rust API
-mobile/    React Native app (planned)
+mobile/    React Native (Expo) app
 specs/     Specifications and the OpenAPI contract
 docs/      Additional documentation
 ```
@@ -65,3 +69,12 @@ cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test
 ```
 
 Integration tests use `#[sqlx::test]`, which creates an isolated database per test.
+
+Mobile app (Node 22):
+
+```bash
+cd mobile
+npm ci
+npm run gen:api      # regenerate src/api/schema.d.ts from specs/openapi.yaml
+npm run typecheck && npm test
+```
