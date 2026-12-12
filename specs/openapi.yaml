@@ -1,0 +1,42 @@
+openapi: 3.1.0
+info:
+  title: Kinevo API
+  version: 0.1.0
+  description: Contract-first API for the Kinevo fitness app. Written before the implementation.
+servers:
+  - url: http://localhost:8080
+paths:
+  /health:
+    get:
+      operationId: getLiveness
+      summary: Liveness probe
+      responses:
+        "200":
+          description: The process is running.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Health" }
+  /health/ready:
+    get:
+      operationId: getReadiness
+      summary: Readiness probe (checks PostgreSQL)
+      responses:
+        "200":
+          description: The service can reach its database.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Health" }
+        "503":
+          description: The database is unreachable.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Health" }
+components:
+  schemas:
+    Health:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+          enum: [ok, unavailable]
