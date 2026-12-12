@@ -31,6 +31,14 @@ pub fn build_router(state: AppState) -> Router {
         .route("/auth/refresh", post(routes::auth::refresh))
         .route("/auth/logout", post(routes::auth::logout))
         .route("/me", get(routes::me::get_me))
+        .route("/workouts", get(routes::workouts::list))
+        .route("/workouts/{id}", get(routes::workouts::get))
+        .route(
+            "/sessions",
+            post(routes::sessions::create).get(routes::sessions::list),
+        )
+        .route("/stats/weekly", get(routes::stats::weekly))
+        .route("/nutrition/plans", get(routes::nutrition::list_plans))
         .layer(TraceLayer::new_for_http())
         .with_state(state)
 }

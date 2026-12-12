@@ -1,59 +1,9 @@
-use axum::{
-    Router,
-    body::Body,
-    http::{Request, StatusCode},
-};
-use http_body_util::BodyExt;
-use kinevo_api::{AppState, auth::AuthSettings, build_router};
-use serde_json::{Value, json};
+mod common;
+
+use axum::http::StatusCode;
+use common::{app, register, send};
+use serde_json::json;
 use sqlx::PgPool;
-use tower::ServiceExt;
-
-fn app(db: PgPool) -> Router {
-    build_router(AppState {
-        db,
-        auth: AuthSettings::new("test-secret-test-secret-test-secret".into()),
-    })
-}
-
-async fn send(
-    app: &Router,
-    method: &str,
-    uri: &str,
-    body: Option<Value>,
-    bearer: Option<&str>,
-) -> (StatusCode, Value) {
-    let mut req = Request::builder().method(method).uri(uri);
-    if let Some(token) = bearer {
-        req = req.header("authorization", format!("Bearer {token}"));
-    }
-    let req = match body {
-        Some(json) => req
-            .header("content-type", "application/json")
-            .body(Body::from(json.to_string())),
-        None => req.body(Body::empty()),
-    }
-    .unwrap();
-
-    let res = app.clone().oneshot(req).await.unwrap();
-    let status = res.status();
-    let bytes = res.into_body().collect().await.unwrap().to_bytes();
-    let value = serde_json::from_slice(&bytes).unwrap_or(Value::Null);
-    (status, value)
-}
-
-async fn register(app: &Router, email: &str) -> Value {
-    let (status, body) = send(
-        app,
-        "POST",
-        "/auth/register",
-        Some(json!({ "email": email, "password": "correct-horse" })),
-        None,
-    )
-    .await;
-    assert_eq!(status, StatusCode::CREATED);
-    body
-}
 
 // AC1
 #[sqlx::test]

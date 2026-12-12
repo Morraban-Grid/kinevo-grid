@@ -12,6 +12,7 @@ pub enum AppError {
     EmailTaken,
     InvalidCredentials,
     Unauthorized,
+    NotFound,
     Internal(String),
 }
 
@@ -37,6 +38,11 @@ impl AppError {
                 StatusCode::UNAUTHORIZED,
                 "unauthorized",
                 "Missing or invalid credentials".into(),
+            ),
+            Self::NotFound => (
+                StatusCode::NOT_FOUND,
+                "not_found",
+                "Resource not found".into(),
             ),
             // Internal details are logged, never sent to the client.
             Self::Internal(_) => (

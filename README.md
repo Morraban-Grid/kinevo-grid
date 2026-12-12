@@ -34,6 +34,18 @@ curl -X POST localhost:8080/auth/register \
 
 The full contract is in [`specs/openapi.yaml`](specs/openapi.yaml).
 
+## API overview
+
+| Endpoint | Auth | Purpose |
+|---|---|---|
+| `GET /health`, `GET /health/ready` | no | Liveness and readiness probes |
+| `POST /auth/register`, `/auth/login`, `/auth/refresh`, `/auth/logout` | no | Sessions with rotating refresh tokens |
+| `GET /me` | yes | Current user |
+| `GET /workouts`, `GET /workouts/{id}` | yes | Workout catalog |
+| `POST /sessions`, `GET /sessions` | yes | Log and list completed workouts |
+| `GET /stats/weekly` | yes | Last 7 days and current streak |
+| `GET /nutrition/plans` | yes | Nutrition plans |
+
 ## Repository layout
 
 ```

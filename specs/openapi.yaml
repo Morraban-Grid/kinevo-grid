@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Kinevo API
-  version: 0.2.0
+  version: 0.3.0
   description: Contract-first API for the Kinevo fitness app. Written before the implementation.
 servers:
   - url: http://localhost:8080
@@ -106,6 +106,98 @@ paths:
             application/json:
               schema: { $ref: "#/components/schemas/User" }
         "401": { $ref: "#/components/responses/Error" }
+  /workouts:
+    get:
+      operationId: listWorkouts
+      summary: Workout catalog
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200":
+          description: All workouts with their exercises.
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Workout" }
+        "401": { $ref: "#/components/responses/Error" }
+  /workouts/{id}:
+    get:
+      operationId: getWorkout
+      summary: One workout
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        "200":
+          description: The workout.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Workout" }
+        "401": { $ref: "#/components/responses/Error" }
+        "404": { $ref: "#/components/responses/Error" }
+  /sessions:
+    post:
+      operationId: createSession
+      summary: Log a completed workout
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/NewSession" }
+      responses:
+        "201":
+          description: Session logged.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Session" }
+        "401": { $ref: "#/components/responses/Error" }
+        "404": { $ref: "#/components/responses/Error" }
+        "422": { $ref: "#/components/responses/Error" }
+    get:
+      operationId: listSessions
+      summary: The caller's sessions, newest first
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+      responses:
+        "200":
+          description: Sessions.
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Session" }
+        "401": { $ref: "#/components/responses/Error" }
+        "422": { $ref: "#/components/responses/Error" }
+  /stats/weekly:
+    get:
+      operationId: getWeeklyStats
+      summary: Last 7 UTC days of activity and the current streak
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200":
+          description: Weekly statistics.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/WeeklyStats" }
+        "401": { $ref: "#/components/responses/Error" }
+  /nutrition/plans:
+    get:
+      operationId: listNutritionPlans
+      summary: Nutrition plans with their items
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200":
+          description: Plans.
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/NutritionPlan" }
+        "401": { $ref: "#/components/responses/Error" }
 components:
   securitySchemes:
     bearerAuth:
@@ -155,6 +247,86 @@ components:
         expires_in:
           type: integer
           description: Access token lifetime in seconds.
+    Exercise:
+      type: object
+      required: [id, name, duration_minutes]
+      properties:
+        id: { type: string, format: uuid }
+        name: { type: string }
+        duration_minutes: { type: integer }
+    Workout:
+      type: object
+      required: [id, title, description, level, total_duration_minutes, exercises]
+      properties:
+        id: { type: string, format: uuid }
+        title: { type: string }
+        description: { type: string }
+        level: { type: string, enum: [beginner, intermediate, advanced] }
+        total_duration_minutes: { type: integer }
+        exercises:
+          type: array
+          items: { $ref: "#/components/schemas/Exercise" }
+    NewSession:
+      type: object
+      required: [workout_id]
+      properties:
+        workout_id: { type: string, format: uuid }
+        duration_minutes:
+          type: integer
+          minimum: 1
+          maximum: 600
+          description: Defaults to the workout's total duration.
+    Session:
+      type: object
+      required: [id, workout_id, workout_title, duration_minutes, completed_at]
+      properties:
+        id: { type: string, format: uuid }
+        workout_id: { type: string, format: uuid }
+        workout_title: { type: string }
+        duration_minutes: { type: integer }
+        completed_at: { type: string, format: date-time }
+    DayStats:
+      type: object
+      required: [date, minutes_trained, workouts]
+      properties:
+        date: { type: string, format: date }
+        minutes_trained: { type: integer }
+        workouts: { type: integer }
+    WeeklyStats:
+      type: object
+      required: [days, summary]
+      properties:
+        days:
+          type: array
+          minItems: 7
+          maxItems: 7
+          items: { $ref: "#/components/schemas/DayStats" }
+        summary:
+          type: object
+          required: [total_workouts, total_minutes, current_streak_days]
+          properties:
+            total_workouts: { type: integer }
+            total_minutes: { type: integer }
+            current_streak_days: { type: integer }
+    NutritionItem:
+      type: object
+      required: [id, title, description, calories, goal]
+      properties:
+        id: { type: string, format: uuid }
+        title: { type: string }
+        description: { type: string }
+        calories: { type: integer }
+        goal: { type: string, enum: [energy, muscle, weight-loss, balance] }
+    NutritionPlan:
+      type: object
+      required: [id, name, total_calories, items]
+      properties:
+        id: { type: string, format: uuid }
+        name: { type: string }
+        total_calories: { type: integer }
+        items:
+          type: array
+          items: { $ref: "#/components/schemas/NutritionItem" }
     ErrorBody:
       type: object
       required: [error]
@@ -165,5 +337,5 @@ components:
           properties:
             code:
               type: string
-              enum: [validation_error, email_taken, invalid_credentials, unauthorized, internal_error]
+              enum: [validation_error, email_taken, invalid_credentials, unauthorized, not_found, internal_error]
             message: { type: string }
