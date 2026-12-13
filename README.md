@@ -10,7 +10,13 @@ built with spec-driven development.
   <img src="docs/screenshots/workout-detail.png" width="190" alt="Workout detail" />
   <img src="docs/screenshots/stats.png" width="190" alt="Statistics" />
   <img src="docs/screenshots/nutrition.png" width="190" alt="Nutrition" />
-  <img src="docs/screenshots/chat.png" width="190" alt="Assistant chat (demo UI)" />
+</p>
+
+**Assistant chat** (UI only, replies are pre-written examples):
+
+<p align="center">
+  <img src="docs/screenshots/chat-open.png" width="230" alt="Assistant chat: welcome message and suggestions" />
+  <img src="docs/screenshots/chat.png" width="230" alt="Assistant chat: conversation with a demo reply" />
 </p>
 
 ## Features
@@ -138,3 +144,7 @@ npm test
 
 The backend and the web build are verified end to end. The app has not yet been exercised on a physical
 device or emulator, and the project has not been deployed to a cloud provider.
+
+## License
+
+[MIT](LICENSE)

@@ -129,6 +129,7 @@ test('assistant chat (UI only): open, use a suggestion, send, get a demo reply',
     await page.getByRole('button', { name: 'Open AI assistant' }).click();
     await expect(page.getByText('Hi! I\'m the Kinevo demo assistant.')).toBeVisible();
     await expect(page.getByText(/Demo assistant: no real AI is connected/)).toBeVisible();
+    await shoot(page, 'chat-open');
   });
 
   await test.step('a suggestion fills the message box without sending', async () => {
