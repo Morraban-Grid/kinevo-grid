@@ -15,4 +15,4 @@ Tab icons from `@expo/vector-icons` (Ionicons), installed with `expo install` fo
 ## Packaging and docs
 - `docker-compose.prod.yml`: restart policies, no DB port, no bind mounts, required secrets.
 - Mermaid diagrams render natively on GitHub.
-- Screenshots are produced by the e2e suite and committed under `docs/screenshots/`.
+- Screenshots are produced by the e2e suite and committed under `docs/ui/`.

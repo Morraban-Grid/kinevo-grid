@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import path from 'node:path';
 
-const SHOTS = path.resolve(__dirname, '../../docs/screenshots');
+const SHOTS = path.resolve(__dirname, '../../docs/ui');
 const shoot = async (page: Page, name: string) => {
   if (process.env.SCREENSHOTS) await page.screenshot({ path: path.join(SHOTS, `${name}.png`) });
 };

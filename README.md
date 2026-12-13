@@ -6,18 +6,23 @@ built with spec-driven development.
 [![CI](https://github.com/Morraban-Grid/kinevo-grid/actions/workflows/ci.yml/badge.svg)](https://github.com/Morraban-Grid/kinevo-grid/actions/workflows/ci.yml)
 
 <p align="center">
-  <img src="docs/screenshots/login.png" width="170" alt="Login" />
-  <img src="docs/screenshots/home.png" width="170" alt="Home" />
-  <img src="docs/screenshots/workouts.png" width="170" alt="Workouts" />
-  <img src="docs/screenshots/stats.png" width="170" alt="Statistics" />
-  <img src="docs/screenshots/nutrition.png" width="170" alt="Nutrition" />
+  <img src="docs/ui/login.png" width="170" alt="Login" />
+  <img src="docs/ui/home.png" width="170" alt="Home" />
+  <img src="docs/ui/workouts.png" width="170" alt="Workouts" />
+  <img src="docs/ui/workout-detail.png" width="170" alt="Workout detail" />
+  <img src="docs/ui/stats.png" width="170" alt="Statistics" />
+</p>
+<p align="center">
+  <img src="docs/ui/nutrition.png" width="170" alt="Nutrition" />
+  <img src="docs/ui/settings.png" width="170" alt="Settings" />
+  <img src="docs/ui/login-error.png" width="170" alt="Login error message" />
 </p>
 
 **Assistant chat** (UI only, replies are pre-written examples):
 
 <p align="center">
-  <img src="docs/screenshots/chat-open.png" width="230" alt="Assistant chat: welcome message and suggestions" />
-  <img src="docs/screenshots/chat.png" width="230" alt="Assistant chat: conversation with a demo reply" />
+  <img src="docs/ui/chat-open.png" width="230" alt="Assistant chat: welcome message and suggestions" />
+  <img src="docs/ui/chat.png" width="230" alt="Assistant chat: conversation with a demo reply" />
 </p>
 
 ## Features
