@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Text } from 'react-native';
+import { Text } from '@/components/Text';
 
 import { API_URL } from '@/api/client';
 import { useAuth } from '@/auth/AuthProvider';
@@ -19,14 +19,14 @@ export default function SettingsScreen() {
   return (
     <Screen>
       <Title>Settings</Title>
-      <Card>
+      <Card tone="gray">
         <Heading>Account</Heading>
         <Muted>Signed in as</Muted>
         <Text selectable style={{ fontSize: 16, color: colors.text }}>
           {user?.email}
         </Text>
       </Card>
-      <Card>
+      <Card tone="gray">
         <Heading>About</Heading>
         <Muted>Kinevo 0.1.0</Muted>
         <Muted>API: {API_URL}</Muted>

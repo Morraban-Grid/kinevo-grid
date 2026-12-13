@@ -1,8 +1,9 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import { Text } from '@/components/Text';
 
 import { useNutritionPlans } from '@/api/hooks';
 import { Screen } from '@/components/Screen';
-import { Badge, Card, EmptyView, Heading, Muted, QueryState, Title } from '@/components/ui';
+import { Badge, Card, EmptyView, Heading, QueryState, Title } from '@/components/ui';
 import { humanize } from '@/format';
 import { colors, spacing } from '@/theme';
 
@@ -19,7 +20,7 @@ export default function NutritionScreen() {
           ) : (
             <>
               {data.map((plan) => (
-                <Card key={plan.id}>
+                <Card key={plan.id} tone="orange">
                   <Heading>{plan.name}</Heading>
                   <Text style={styles.total}>{plan.total_calories} kcal</Text>
                   {plan.items.map((item) => (
@@ -28,7 +29,7 @@ export default function NutritionScreen() {
                         <Text style={styles.itemTitle}>{item.title}</Text>
                         <Text style={styles.calories}>{item.calories} kcal</Text>
                       </View>
-                      <Muted>{item.description}</Muted>
+                      <Text style={styles.itemDesc}>{item.description}</Text>
                       <Badge label={humanize(item.goal)} />
                     </View>
                   ))}
@@ -43,9 +44,10 @@ export default function NutritionScreen() {
 }
 
 const styles = StyleSheet.create({
-  total: { fontSize: 22, fontWeight: '800', color: colors.primary },
-  item: { gap: spacing.xs, paddingTop: spacing.sm, borderTopWidth: 1, borderTopColor: colors.border },
+  total: { fontSize: 32, fontWeight: '800', color: '#FFFFFF', letterSpacing: -0.5 },
+  item: { gap: spacing.xs, padding: spacing.md, borderRadius: 20, backgroundColor: colors.card, marginTop: spacing.xs },
+  itemDesc: { fontSize: 14, color: colors.muted },
   itemHeader: { flexDirection: 'row', justifyContent: 'space-between', gap: spacing.md },
   itemTitle: { flex: 1, fontSize: 16, fontWeight: '600', color: colors.text },
-  calories: { fontWeight: '600', color: colors.muted },
+  calories: { fontWeight: '700', color: colors.accentText },
 });

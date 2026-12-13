@@ -1,8 +1,10 @@
 import { useState } from 'react';
-import { KeyboardAvoidingView, Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, Pressable, StyleSheet, View } from 'react-native';
+import { Text, TextInput } from '@/components/Text';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useAuth } from '@/auth/AuthProvider';
+import { IconsBackdrop } from '@/components/IconsBackdrop';
 import { Button, Card, Muted } from '@/components/ui';
 import { MIN_TOUCH, colors, radius, spacing } from '@/theme';
 
@@ -33,13 +35,17 @@ export default function LoginScreen() {
 
   return (
     <SafeAreaView style={styles.safe}>
+      <IconsBackdrop />
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={styles.container}>
         <View style={styles.header}>
-          <Text style={styles.brand}>KINEVO</Text>
+          <View style={styles.badge}>
+            <Text style={styles.badgeText}>K</Text>
+          </View>
+          <Text style={styles.brand}>Kinevo</Text>
           <Text style={styles.tagline}>Train better. Recover smarter. Stay consistent.</Text>
         </View>
 
-        <Card>
+        <Card style={{ backgroundColor: '#FFFFFF' }}>
           <Text accessibilityRole="header" style={styles.formTitle}>
             {isRegister ? 'Create your account' : 'Welcome back'}
           </Text>
@@ -105,20 +111,22 @@ const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: colors.background },
   container: { flex: 1, justifyContent: 'center', padding: spacing.lg, gap: spacing.lg, width: '100%', maxWidth: 480, alignSelf: 'center' },
   header: { alignItems: 'center', gap: spacing.sm },
-  brand: { fontSize: 36, fontWeight: '900', letterSpacing: 4, color: colors.primary },
+  badge: { width: 72, height: 72, borderRadius: 36, backgroundColor: colors.primary, alignItems: 'center', justifyContent: 'center' },
+  badgeText: { color: '#FFFFFF', fontSize: 36, fontWeight: '900' },
+  brand: { fontSize: 30, textAlign: 'center', fontWeight: '900', letterSpacing: 2, color: colors.ink },
   tagline: { fontSize: 14, color: colors.muted, textAlign: 'center' },
   formTitle: { fontSize: 22, fontWeight: '800', color: colors.text, marginBottom: spacing.xs },
   label: { fontSize: 13, fontWeight: '600', color: colors.text },
   input: {
     minHeight: MIN_TOUCH + 4,
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: radius.sm,
+    borderWidth: 0,
+    borderColor: colors.tile,
+    borderRadius: radius.md,
     paddingHorizontal: spacing.md,
     fontSize: 16,
     color: colors.text,
-    backgroundColor: colors.background,
+    backgroundColor: colors.tile,
   },
   error: { color: colors.danger, fontSize: 14 },
-  switch: { minHeight: MIN_TOUCH, alignItems: 'center', justifyContent: 'center' },
+  switch: { minHeight: MIN_TOUCH, alignItems: 'center', justifyContent: 'center', alignSelf: 'center', paddingHorizontal: spacing.md, borderRadius: radius.pill, backgroundColor: 'rgba(255,255,255,0.95)' },
 });

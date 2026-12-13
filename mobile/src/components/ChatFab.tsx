@@ -1,5 +1,6 @@
 import { router } from 'expo-router';
-import { Pressable, StyleSheet, Text } from 'react-native';
+import { Pressable, StyleSheet } from 'react-native';
+import { Text } from '@/components/Text';
 
 import { colors } from '@/theme';
 
@@ -25,7 +26,7 @@ const styles = StyleSheet.create({
     width: 56,
     height: 56,
     borderRadius: 28,
-    backgroundColor: colors.primary,
+    backgroundColor: colors.ink,
     alignItems: 'center',
     justifyContent: 'center',
     shadowColor: '#000',
@@ -35,5 +36,5 @@ const styles = StyleSheet.create({
     elevation: 6,
   },
   pressed: { opacity: 0.8 },
-  label: { color: colors.primaryText, fontWeight: '800', fontSize: 16 },
+  label: { color: colors.primary, fontWeight: '800', fontSize: 16 },
 });

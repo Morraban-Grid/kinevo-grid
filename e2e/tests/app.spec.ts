@@ -9,13 +9,16 @@ const shoot = async (page: Page, name: string) => {
 const uniqueEmail = (prefix: string) => `${prefix}-${Date.now()}-${Math.floor(Math.random() * 1e6)}@example.com`;
 const TOKENS_KEY = 'kinevo.tokens';
 
+const HOME_MARKER = /^Hello, /;
+const openWorkout = (page: Page, title: string) => page.getByRole('button', { name: `Open ${title}` }).first();
+
 async function signUp(page: Page, email: string) {
   await page.goto('/');
   await page.getByText("Don't have an account? Sign up").click();
   await page.getByLabel('Email').fill(email);
   await page.getByLabel('Password').fill('correct-horse');
   await page.getByRole('button', { name: 'Create account' }).click();
-  await expect(page.getByText('Browse workouts')).toBeVisible();
+  await expect(page.getByText(HOME_MARKER)).toBeVisible();
 }
 
 test('full user journey: register, persist, train, refresh token, log out', async ({ page }) => {
@@ -37,20 +40,20 @@ test('full user journey: register, persist, train, refresh token, log out', asyn
     await page.getByLabel('Email').fill(email);
     await page.getByLabel('Password').fill('correct-horse');
     await page.getByRole('button', { name: 'Create account' }).click();
-    await expect(page.getByText('Browse workouts')).toBeVisible();
+    await expect(page.getByText(HOME_MARKER)).toBeVisible();
     await expect(page.getByText(email.split('@')[0]!)).toBeVisible();
   });
 
   await test.step('AC2: the session survives a reload', async () => {
     await page.reload();
-    await expect(page.getByText('Browse workouts')).toBeVisible();
+    await expect(page.getByText(HOME_MARKER)).toBeVisible();
   });
 
   await test.step('browse workouts and open one', async () => {
     await page.getByRole('tab', { name: 'Workouts' }).click();
     await expect(page.getByText('Morning Mobility Flow').first()).toBeVisible();
     await shoot(page, 'workouts');
-    await page.getByText('Morning Mobility Flow').first().click();
+    await openWorkout(page, 'Morning Mobility Flow').click();
     await expect(page.getByText('Neck Rolls')).toBeVisible();
     await shoot(page, 'workout-detail');
   });
@@ -66,14 +69,14 @@ test('full user journey: register, persist, train, refresh token, log out', asyn
 
     // Home reflects the new session too.
     await page.getByRole('tab', { name: 'Home' }).click();
-    await expect(page.getByText('1 workout ·')).toBeVisible();
+    await expect(page.getByText('1/5')).toBeVisible();
     await shoot(page, 'home');
   });
 
   await test.step('nutrition plans render with totals', async () => {
     await page.getByRole('tab', { name: 'Nutrition' }).click();
     await expect(page.getByText('Balanced Day')).toBeVisible();
-    await expect(page.getByText('1210 kcal')).toBeVisible();
+    await expect(page.getByText('1210 kcal').last()).toBeVisible();
     await shoot(page, 'nutrition');
   });
 
@@ -93,7 +96,7 @@ test('full user journey: register, persist, train, refresh token, log out', asyn
     await page.getByRole('tab', { name: 'Settings' }).click();
     await shoot(page, 'settings');
     await page.getByRole('button', { name: 'Log out' }).click();
-    await expect(page.getByText('Welcome back').first()).toBeVisible();
+      await expect(page.getByText('Welcome back').first()).toBeVisible();
     expect(await page.evaluate((key) => localStorage.getItem(key), TOKENS_KEY)).toBeNull();
   });
 });
@@ -150,7 +153,7 @@ test('assistant chat (UI only): open, use a suggestion, send, get a demo reply',
 
   await test.step('the conversation survives closing and reopening', async () => {
     await page.getByRole('button', { name: 'Close assistant' }).click();
-    await expect(page.getByText('Browse workouts')).toBeVisible();
+    await expect(page.getByText(HOME_MARKER)).toBeVisible();
     await page.getByRole('button', { name: 'Open AI assistant' }).click();
     await expect(page.getByText(/Here's a simple 30-minute plan/)).toBeVisible();
     await page.getByRole('button', { name: 'Close assistant' }).click();
@@ -158,7 +161,7 @@ test('assistant chat (UI only): open, use a suggestion, send, get a demo reply',
 
   await test.step('the button is not shown on the workout detail screen', async () => {
     await page.getByRole('tab', { name: 'Workouts' }).click();
-    await page.getByText('Morning Mobility Flow').first().click();
+    await openWorkout(page, 'Morning Mobility Flow').click();
     await expect(page.getByText('Neck Rolls')).toBeVisible();
     await expect(page.getByRole('button', { name: 'Open AI assistant' })).toHaveCount(0);
   });

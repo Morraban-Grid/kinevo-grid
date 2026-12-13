@@ -4,6 +4,7 @@ import type { ComponentProps } from 'react';
 import { View, type ColorValue } from 'react-native';
 
 import { ChatFab } from '@/components/ChatFab';
+import { FONT_FAMILIES } from '@/components/Text';
 import { colors } from '@/theme';
 
 type IconName = ComponentProps<typeof Ionicons>['name'];
@@ -21,9 +22,22 @@ export default function TabsLayout() {
       screenOptions={{
         headerShown: false,
         tabBarActiveTintColor: colors.primary,
+        tabBarShowLabel: true,
         tabBarInactiveTintColor: colors.muted,
-        tabBarLabelStyle: { fontSize: 12, fontWeight: '600' },
-        tabBarStyle: { minHeight: 60 },
+        tabBarLabelStyle: { fontSize: 11, fontFamily: FONT_FAMILIES.semibold },
+        tabBarStyle: {
+          minHeight: 64,
+          backgroundColor: colors.card,
+          borderTopWidth: 0,
+          borderTopLeftRadius: 28,
+          borderTopRightRadius: 28,
+          paddingTop: 6,
+          shadowColor: '#1B2230',
+          shadowOpacity: 0.1,
+          shadowRadius: 16,
+          shadowOffset: { width: 0, height: -4 },
+          elevation: 12,
+        },
       }}
     >
       <Tabs.Screen name="index" options={{ title: 'Home', tabBarIcon: icon('home-outline') }} />

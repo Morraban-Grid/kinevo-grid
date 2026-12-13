@@ -1,5 +1,6 @@
 import { useLocalSearchParams } from 'expo-router';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import { Text } from '@/components/Text';
 
 import { useCompleteWorkout, useWorkout } from '@/api/hooks';
 import { Screen } from '@/components/Screen';
@@ -21,7 +22,7 @@ export default function WorkoutDetailScreen() {
             <Title>{data.title}</Title>
             <Muted>{data.description}</Muted>
 
-            <Card>
+            <Card tone="gray">
               <Heading>Exercises · {formatMinutes(data.total_duration_minutes)}</Heading>
               {data.exercises.map((exercise, index) => (
                 <View key={exercise.id} style={styles.exercise}>
@@ -57,8 +58,18 @@ export default function WorkoutDetailScreen() {
 
 const styles = StyleSheet.create({
   exercise: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: 36 },
-  index: { width: 24, fontWeight: '800', color: colors.primary },
+  index: {
+    width: 28,
+    height: 28,
+    borderRadius: 14,
+    overflow: 'hidden',
+    textAlign: 'center',
+    lineHeight: 28,
+    fontWeight: '800',
+    color: '#FFFFFF',
+    backgroundColor: colors.primary,
+  },
   exerciseName: { flex: 1, fontSize: 16, color: colors.text },
-  success: { color: colors.primary, fontWeight: '700' },
+  success: { color: colors.limeText, backgroundColor: colors.lime, padding: spacing.md, borderRadius: 20, overflow: 'hidden', fontWeight: '700' },
   error: { color: colors.danger },
 });

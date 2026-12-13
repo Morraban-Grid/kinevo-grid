@@ -1,17 +1,7 @@
 import { router, Stack } from 'expo-router';
 import { useRef, useState } from 'react';
-import {
-  ActivityIndicator,
-  FlatList,
-  KeyboardAvoidingView,
-  Platform,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
-} from 'react-native';
+import { ActivityIndicator, FlatList, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Text, TextInput } from '@/components/Text';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useChat } from '@/chat/ChatContext';
@@ -127,13 +117,13 @@ export default function ChatScreen() {
 
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: colors.background },
-  flex: { flex: 1, width: '100%', maxWidth: 640, alignSelf: 'center' },
+  flex: { flex: 1, width: '100%', maxWidth: 640, alignSelf: 'center', overflow: 'hidden' },
   banner: { backgroundColor: colors.primarySoft, paddingVertical: spacing.sm, paddingHorizontal: spacing.md },
-  bannerText: { color: colors.primary, fontSize: 13, fontWeight: '600', textAlign: 'center' },
+  bannerText: { color: colors.accentText, fontSize: 13, fontWeight: '600', textAlign: 'center' },
   list: { padding: spacing.md, gap: spacing.sm, flexGrow: 1 },
-  bubble: { maxWidth: '85%', padding: spacing.md, borderRadius: radius.md },
-  mine: { alignSelf: 'flex-end', backgroundColor: colors.primary, borderBottomRightRadius: 4 },
-  theirs: { alignSelf: 'flex-start', backgroundColor: colors.card, borderWidth: 1, borderColor: colors.border, borderBottomLeftRadius: 4 },
+  bubble: { maxWidth: '85%', padding: spacing.md, borderRadius: radius.lg },
+  mine: { alignSelf: 'flex-end', backgroundColor: colors.primary, borderBottomRightRadius: 6 },
+  theirs: { alignSelf: 'flex-start', backgroundColor: colors.tile, borderBottomLeftRadius: 6 },
   bubbleText: { fontSize: 15, color: colors.text, lineHeight: 21 },
   typing: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingVertical: spacing.sm },
   typingText: { color: colors.muted, fontSize: 13 },
@@ -145,24 +135,21 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: spacing.md,
     borderRadius: 999,
-    borderWidth: 1,
-    borderColor: colors.primary,
-    backgroundColor: colors.card,
+    backgroundColor: colors.lime,
   },
-  chipText: { color: colors.primary, fontSize: 14, fontWeight: '600' },
+  chipText: { color: colors.limeText, fontSize: 14, fontWeight: '600' },
   inputRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, padding: spacing.md, paddingTop: spacing.xs },
   input: {
     flex: 1,
+    minWidth: 0, // lets the field shrink instead of pushing Send off screen
     minHeight: MIN_TOUCH + 4,
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: radius.md,
-    paddingHorizontal: spacing.md,
+    borderRadius: radius.pill,
+    paddingHorizontal: spacing.lg,
     fontSize: 16,
     color: colors.text,
     backgroundColor: colors.card,
   },
   send: { minWidth: 88 },
   close: { minHeight: MIN_TOUCH, minWidth: MIN_TOUCH, justifyContent: 'center', paddingHorizontal: spacing.sm },
-  closeText: { color: colors.primary, fontWeight: '700', fontSize: 16 },
+  closeText: { color: colors.accentText, fontWeight: '700', fontSize: 16 },
 });

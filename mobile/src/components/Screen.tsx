@@ -29,5 +29,5 @@ export function Screen({ children, onRefresh, refreshing = false }: Props) {
 
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: colors.background },
-  content: { padding: spacing.md, gap: spacing.md, paddingBottom: spacing.xl, width: '100%', maxWidth: 640, alignSelf: 'center' },
+  content: { padding: spacing.md + 4, gap: spacing.md, paddingBottom: 110, width: '100%', maxWidth: 640, alignSelf: 'center' },
 });

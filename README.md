@@ -6,10 +6,11 @@ built with spec-driven development.
 [![CI](https://github.com/Morraban-Grid/kinevo-grid/actions/workflows/ci.yml/badge.svg)](https://github.com/Morraban-Grid/kinevo-grid/actions/workflows/ci.yml)
 
 <p align="center">
-  <img src="docs/screenshots/home.png" width="190" alt="Home" />
-  <img src="docs/screenshots/workout-detail.png" width="190" alt="Workout detail" />
-  <img src="docs/screenshots/stats.png" width="190" alt="Statistics" />
-  <img src="docs/screenshots/nutrition.png" width="190" alt="Nutrition" />
+  <img src="docs/screenshots/login.png" width="170" alt="Login" />
+  <img src="docs/screenshots/home.png" width="170" alt="Home" />
+  <img src="docs/screenshots/workouts.png" width="170" alt="Workouts" />
+  <img src="docs/screenshots/stats.png" width="170" alt="Statistics" />
+  <img src="docs/screenshots/nutrition.png" width="170" alt="Nutrition" />
 </p>
 
 **Assistant chat** (UI only, replies are pre-written examples):
