@@ -10,6 +10,7 @@ built with spec-driven development.
   <img src="docs/screenshots/workout-detail.png" width="190" alt="Workout detail" />
   <img src="docs/screenshots/stats.png" width="190" alt="Statistics" />
   <img src="docs/screenshots/nutrition.png" width="190" alt="Nutrition" />
+  <img src="docs/screenshots/chat.png" width="190" alt="Assistant chat (demo UI)" />
 </p>
 
 ## Features
@@ -18,6 +19,7 @@ built with spec-driven development.
 - Workout catalog with exercises; log completed workouts
 - Weekly activity chart and day streak
 - Nutrition plans
+- Assistant chat **UI** with suggestions (a demo: replies are pre-written; no real AI is connected yet)
 - Typed API client generated from the OpenAPI contract
 
 ## Stack
@@ -78,6 +80,7 @@ criteria), and the tests map back to those acceptance criteria.
 | [002](specs/002-fitness-domain) | Workouts, sessions, statistics, nutrition |
 | [003](specs/003-mobile-app) | Mobile app |
 | [004](specs/004-polish-and-hardening) | Rate limiting, e2e tests, packaging, docs |
+| [005](specs/005-chat-ui) | Assistant chat UI (demo, no AI) |
 
 ## Documentation
 
@@ -124,6 +127,12 @@ cd e2e
 npm ci && npx playwright install chromium
 npm test
 ```
+
+## Roadmap
+
+- Connect a real AI agent: implement the `ChatProvider` interface in `mobile/src/chat/provider.ts`
+  (plus a backend endpoint) in place of the demo replies.
+- Sign in with Google/Apple, password reset, email verification.
 
 ## Status
 

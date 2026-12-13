@@ -28,6 +28,8 @@ test('full user journey: register, persist, train, refresh token, log out', asyn
     await page.goto('/');
     await expect(page.getByText('Welcome back').first()).toBeVisible({ timeout: 90_000 });
     await shoot(page, 'login');
+    // Chat AC3: the assistant button is not shown on the login screen.
+    await expect(page.getByRole('button', { name: 'Open AI assistant' })).toHaveCount(0);
   });
 
   await test.step('AC1: registering lands on Home', async () => {
@@ -118,4 +120,45 @@ test('a wrong password shows an inline error, and repeated failures are rate lim
   await page.getByLabel('Password').fill('correct-horse');
   await page.getByRole('button', { name: 'Log in' }).click();
   await expect(page.getByText('Too many failed login attempts. Try again later.')).toBeVisible();
+});
+
+test('assistant chat (UI only): open, use a suggestion, send, get a demo reply', async ({ page }) => {
+  await signUp(page, uniqueEmail('chat'));
+
+  await test.step('the assistant opens from the floating button', async () => {
+    await page.getByRole('button', { name: 'Open AI assistant' }).click();
+    await expect(page.getByText('Hi! I\'m the Kinevo demo assistant.')).toBeVisible();
+    await expect(page.getByText(/Demo assistant: no real AI is connected/)).toBeVisible();
+  });
+
+  await test.step('a suggestion fills the message box without sending', async () => {
+    const suggestion = 'Design a 30-minute workout for today';
+    await page.getByRole('button', { name: `Suggestion: ${suggestion}` }).click();
+    await expect(page.getByLabel('Message')).toHaveValue(suggestion);
+    await expect(page.getByText(suggestion)).toHaveCount(1); // only the chip so far
+  });
+
+  await test.step('sending shows the message and a demo reply', async () => {
+    await page.getByRole('button', { name: 'Send' }).click();
+    await expect(page.getByText('Assistant is typing…')).toBeVisible();
+    await expect(page.getByText(/Here's a simple 30-minute plan/)).toBeVisible();
+    await expect(page.getByText('Design a 30-minute workout for today')).toHaveCount(2); // chip + bubble
+    await expect(page.getByLabel('Message')).toHaveValue('');
+    await shoot(page, 'chat');
+  });
+
+  await test.step('the conversation survives closing and reopening', async () => {
+    await page.getByRole('button', { name: 'Close assistant' }).click();
+    await expect(page.getByText('Browse workouts')).toBeVisible();
+    await page.getByRole('button', { name: 'Open AI assistant' }).click();
+    await expect(page.getByText(/Here's a simple 30-minute plan/)).toBeVisible();
+    await page.getByRole('button', { name: 'Close assistant' }).click();
+  });
+
+  await test.step('the button is not shown on the workout detail screen', async () => {
+    await page.getByRole('tab', { name: 'Workouts' }).click();
+    await page.getByText('Morning Mobility Flow').first().click();
+    await expect(page.getByText('Neck Rolls')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Open AI assistant' })).toHaveCount(0);
+  });
 });

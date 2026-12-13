@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { AuthProvider, useAuth } from '@/auth/AuthProvider';
+import { ChatProvider } from '@/chat/ChatContext';
 import { LoadingView } from '@/components/ui';
 import { colors } from '@/theme';
 
@@ -21,6 +22,7 @@ function RootNavigator() {
           name="workout/[id]"
           options={{ headerShown: true, title: 'Workout', headerBackTitle: 'Back' }}
         />
+        <Stack.Screen name="chat" options={{ presentation: 'modal' }} />
       </Stack.Protected>
       <Stack.Protected guard={!signedIn}>
         <Stack.Screen name="login" />
@@ -37,8 +39,10 @@ export default function RootLayout() {
     <SafeAreaProvider>
       <QueryClientProvider client={queryClient}>
         <AuthProvider>
-          <StatusBar style="dark" />
-          <RootNavigator />
+          <ChatProvider>
+            <StatusBar style="dark" />
+            <RootNavigator />
+          </ChatProvider>
         </AuthProvider>
       </QueryClientProvider>
     </SafeAreaProvider>
